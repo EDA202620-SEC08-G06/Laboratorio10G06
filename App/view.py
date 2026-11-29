@@ -28,6 +28,7 @@
 import sys
 import threading
 from App import logic
+from DataStructures.Stack import stack as pila
 
 """
 La vista se encarga de la interacción con el usuario.
@@ -78,12 +79,40 @@ def option_two(cont):
     ...
 
 def option_three(cont):
-    # TODO: Imprimir los resultados de la opción 3
-    ...
+    origen = input("Identificador de origen (parada-servicio): ").strip()
+    destino = input("Identificador de destino (parada-servicio): ").strip()
+    resultado = logic.get_route_between_stops_dfs(cont, origen, destino)
+    _imprimir_resultado_ruta(resultado, "DFS")
 
 def option_four(cont):
-    # TODO: Imprimir los resultados de la opción 4
-    ...
+    origen = input("Identificador de origen (parada-servicio): ").strip()
+    destino = input("Identificador de destino (parada-servicio): ").strip()
+    resultado = logic.get_route_between_stops_bfs(cont, origen, destino)
+    _imprimir_resultado_ruta(resultado, "BFS")
+
+
+def _imprimir_resultado_ruta(resultado, algoritmo):
+    if resultado is None:
+        print("No existe camino entre los vertices indicados.")
+        return
+    
+    ruta = pila.new_stack()
+    camino = resultado["camino"]
+    while not pila.is_empty(camino):
+        pila.push(ruta, pila.pop(camino))
+
+    print("Recorrido encontrado con " + algoritmo + ":")
+    servicio_anterior = None
+    while not pila.is_empty(ruta):
+        identificador = pila.pop(ruta)
+        parada, servicio = identificador.rsplit("-", 1)
+        if servicio_anterior is None:
+            print("Servicio inicial: " + servicio)
+        elif servicio != servicio_anterior:
+            print("Cambio de servicio en la parada " + parada + ": " +
+                  servicio_anterior + " -> " + servicio)
+        print(identificador)
+        servicio_anterior = servicio
 
 def option_five(cont):
     # TODO: Imprimir los resultados de la opción 5
