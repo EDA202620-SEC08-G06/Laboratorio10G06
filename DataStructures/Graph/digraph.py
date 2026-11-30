@@ -20,9 +20,11 @@ def insert_vertex(graph, key, value):
     """
     Inserta un vertice en el grafo.
     """
-    if not mp.contains(graph["vertices"], key):
-        vertex = vtx.new_vertex(key, value)
-        mp.put(graph["vertices"], key, vertex)
+    anterior = mp.get(graph["vertices"], key)
+    if anterior is not None:
+        graph["num_edges"] -= vtx.degree(anterior)
+    vertice = vtx.new_vertex(key, value)
+    mp.put(graph["vertices"], key, vertice)
 
     return graph
 
@@ -68,7 +70,7 @@ def degree(graph, key):
     return vtx.degree(vertex)
 
 
-def add_edge(graph, vertex_a, vertex_b, weight):
+def add_edge(graph, vertex_a, vertex_b, weight=1.0):
     """
     Agrega un arco dirigido entre dos vertices.
     """
@@ -81,8 +83,8 @@ def add_edge(graph, vertex_a, vertex_b, weight):
     vertex = mp.get(graph["vertices"], vertex_a)
 
     if vtx.get_edge(vertex, vertex_b) is None:
-        vtx.add_adjacent(vertex, vertex_b, weight)
         graph["num_edges"] += 1
+    vtx.add_adjacent(vertex, vertex_b, weight)
 
     return graph
 
@@ -125,19 +127,19 @@ def update_vertex_info(graph, key, new_value):
     Actualiza la informacion de un vertice.
     """
     if not mp.contains(graph["vertices"], key):
-        return None
+        return graph
 
     vertex = mp.get(graph["vertices"], key)
     vtx.set_value(vertex, new_value)
 
-    return vertex
+    return graph
 
 def get_vertex_information(graph, key):
     """
     Retorna la informacion asociada a un vertice.
     """
     if not mp.contains(graph["vertices"], key):
-        return None
+        raise Exception("El vertice no existe")
 
     vertex = mp.get(graph["vertices"], key)
 

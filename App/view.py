@@ -111,11 +111,8 @@ def _imprimir_resultado_ruta(resultado, algoritmo):
     if resultado is None:
         print("No existe camino entre los vertices indicados.")
         return
-    
-    ruta = pila.new_stack()
-    camino = resultado["camino"]
-    while not pila.is_empty(camino):
-        pila.push(ruta, pila.pop(camino))
+
+    ruta = resultado["camino"]
 
     print("Recorrido encontrado con " + algoritmo + ":")
     servicio_anterior = None
@@ -168,6 +165,7 @@ Menu principal
 
 
 def main():
+    sys.setrecursionlimit(2 ** 20)
     working = True
     while working:
         print_menu()
@@ -195,6 +193,5 @@ def main():
 
 if __name__ == "__main__":
     threading.stack_size(67108864)  # 64MB stack
-    sys.setrecursionlimit(2 ** 20)
     thread = threading.Thread(target=main)
     thread.start()

@@ -235,14 +235,12 @@ def add_same_stop_connections(analyzer, service):
     stop_1 = format_vertex(service)
     stop_buses_lt = m.get(analyzer['stops'], service['BusStopCode'])['services']
 
-    if lt.size(stop_buses_lt) > 1:
-        pass
-
     node = stop_buses_lt['first']
     for _ in range(lt.size(stop_buses_lt)):
         stop_2 = format_vertex({'BusStopCode': service['BusStopCode'], 'ServiceNo': node['info']})
         if stop_1 != stop_2:
             add_connection(analyzer, stop_1, stop_2, 0)
+            add_connection(analyzer, stop_2, stop_1, 0)
         node = node['next']
     return analyzer
 
