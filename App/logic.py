@@ -320,7 +320,6 @@ def get_shortest_route_between_stops(analyzer, stop1, stop2):
     """
     Obtener la ruta mínima entre dos paradas
     """
-    # TODO: Obtener la ruta mínima entre dos paradas
     # Nota: Tenga en cuenta que el debe guardar en la llave
     #       analyzer['paths'] el resultado del algoritmo de Dijkstra
     analyzer["paths"] = None
@@ -337,7 +336,7 @@ def get_shortest_route_between_stops(analyzer, stop1, stop2):
     }
 
 def show_calculated_shortest_route(analyzer, destination_stop):
-    # (Opcional) TODO: Mostrar en un mapa la ruta mínima entre dos paradas usando folium
+    # TODO opcional (no implementado): Mostrar la ruta mínima en un mapa con Folium.
     ...
 
 

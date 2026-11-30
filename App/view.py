@@ -61,7 +61,7 @@ def print_menu():
     print("3- Encontrar una ruta entre dos paradas (DFS)") # Casa 1: Implementar funcionalidad dfs
     print("4- Encontrar una ruta entre dos paradas (BFS)") # Clase 2: Implementar funcionalidad bfs
     print("5- Encontrar la ruta mínima entre dos paradas") # Casa 2: Implementar dijkstra
-    print("6- Mostrar en un mapa la ruta mínima entre dos paradas") # Trabajo Complementario: Mostrar ruta con folium
+    print("6- Mostrar en un mapa la ruta mínima entre dos paradas") # Folium opcional, no implementado.
     print("0- Salir")
     print("*******************************************")
 
@@ -129,7 +129,6 @@ def _imprimir_resultado_ruta(resultado, algoritmo):
         servicio_anterior = servicio
 
 def option_five(cont):
-    # TODO: Imprimir los resultados de la opción 5
     origen = input("Identificador de origen (parada-servicio): ").strip()
     destino = input("Identificador de destino (parada-servicio): ").strip()
     resultado = logic.get_shortest_route_between_stops(cont, origen, destino)
@@ -156,7 +155,7 @@ def option_five(cont):
     print("Distancia total: " + str(resultado["distancia"]))
 
 def option_six(cont):
-    # (Opcional) TODO: Imprimir los resultados de la opción 6
+    # TODO opcional (no implementado): Mostrar los resultados de la opción 6 con Folium.
     ...
 
 
