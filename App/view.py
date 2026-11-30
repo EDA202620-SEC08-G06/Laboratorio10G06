@@ -132,7 +132,30 @@ def _imprimir_resultado_ruta(resultado, algoritmo):
 
 def option_five(cont):
     # TODO: Imprimir los resultados de la opción 5
-    ...
+    origen = input("Identificador de origen (parada-servicio): ").strip()
+    destino = input("Identificador de destino (parada-servicio): ").strip()
+    resultado = logic.get_shortest_route_between_stops(cont, origen, destino)
+    if resultado is None:
+        print("No existe camino entre las paradas indicadas.")
+        return
+
+    recorrido = pila.new_stack()
+    while not pila.is_empty(resultado["camino"]):
+        pila.push(recorrido, pila.pop(resultado["camino"]))
+
+    print("Recorrido de origen a destino:")
+    servicio_anterior = None
+    while not pila.is_empty(recorrido):
+        identificador = pila.pop(recorrido)
+        parada, servicio = identificador.rsplit("-", 1)
+        if servicio_anterior is None:
+            print("Servicio inicial: " + servicio)
+        elif servicio != servicio_anterior:
+            print("Cambio de servicio en la parada " + parada + ": " +
+                  servicio_anterior + " -> " + servicio)
+        print(identificador)
+        servicio_anterior = servicio
+    print("Distancia total: " + str(resultado["distancia"]))
 
 def option_six(cont):
     # (Opcional) TODO: Imprimir los resultados de la opción 6
