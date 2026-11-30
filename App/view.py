@@ -28,6 +28,7 @@
 import sys
 import threading
 from App import logic
+from DataStructures.List import array_list as al
 from DataStructures.Stack import stack as pila
 
 """
@@ -82,12 +83,12 @@ def option_two(cont):
 
     concurrent_stops = logic.get_most_concurrent_stops(cont)
 
-    if concurrent_stops['size'] == 0:
+    if al.is_empty(concurrent_stops):
         print("No hay paradas para mostrar.")
         return
 
-    for i in range(concurrent_stops['size']):
-        stop = concurrent_stops['elements'][i]
+    for i in range(al.size(concurrent_stops)):
+        stop = al.get_element(concurrent_stops, i)
 
         print(
             str(i + 1) + ". Parada: " + str(stop['vertex']) +
@@ -166,24 +167,32 @@ Menu principal
 
 def main():
     sys.setrecursionlimit(2 ** 20)
+    cont = None
     working = True
     while working:
         print_menu()
-        inputs = input('Seleccione una opción para continuar\n>')
+        opcion = input('Seleccione una opción para continuar\n>').strip()
 
-        if int(inputs[0]) == 1:
+        if opcion not in ('0', '1', '2', '3', '4', '5', '6'):
+            print("Seleccione una opcion del menu.")
+            continue
+        if opcion in ('2', '3', '4', '5', '6') and cont is None:
+            print("Primero cargue los datos con la opcion 1.")
+            continue
+
+        if opcion == '1':
             print("\nInicializando....")
             cont = logic.new_analyzer()
             option_one(cont)
-        elif int(inputs[0]) == 2:
+        elif opcion == '2':
             option_two(cont)
-        elif int(inputs[0]) == 3:
+        elif opcion == '3':
             option_three(cont)
-        elif int(inputs[0]) == 4:
+        elif opcion == '4':
             option_four(cont)
-        elif int(inputs[0]) == 5:
+        elif opcion == '5':
             option_five(cont)
-        elif int(inputs[0]) == 6:
+        elif opcion == '6':
             option_six(cont)
         else:
             working = False

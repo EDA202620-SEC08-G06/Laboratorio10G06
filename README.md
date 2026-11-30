@@ -69,7 +69,7 @@ Para usar esta plantilla, debe seguir los pasos a continuación:
 - Desde la raíz de este repositorio, ejecute `python -B main.py`. Seleccione primero 1 para cargar y luego las opciones 2–5. Las consultas reciben identificadores completos, por ejemplo `22239-243` y `52039-13`, conservando los ceros iniciales.
 - La opción 2 ordena por grado de salida; DFS encuentra un camino, BFS minimiza arcos y Dijkstra minimiza la suma de pesos no negativos. Los transbordos entre servicios de una misma parada tienen peso cero en ambos sentidos.
 - Se conserva la carga del starter por filas consecutivas del mismo servicio y dirección. Los CSV contienen saltos de secuencia y cuatro distancias iniciales vacías (filas 8105, 8141, 9728 y 11790, contando el encabezado); estas últimas usan la conversión a cero ya existente en el starter. Las distancias calculadas corresponden a ese modelo.
-- La opción 6 con Folium sigue pendiente y es opcional. El informe **DEBE SER** en PDF para la entrega, pero aún no se ha generado: faltan la aprobación de las observaciones 7 y 8 y su incorporación conservando las respuestas 1–6 aprobadas.
+- La opción 6 con Folium sigue pendiente y es opcional. El [informe de observaciones aprobado en PDF](Docs/Observaciones-Lab10.pdf) contiene las ocho respuestas y los integrantes del grupo.
 
 [Volver al inicio](#laboratorio-10)
 
