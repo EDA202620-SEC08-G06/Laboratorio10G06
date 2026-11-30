@@ -74,8 +74,24 @@ def option_one(cont):
     print('El limite de recursion actual: ' + str(sys.getrecursionlimit()))
 
 def option_two(cont):
-    # TODO: Imprimir los resultados de la opción 2
-    ...
+    """
+    Imprime las 5 paradas más concurridas.
+    """
+    print("\nLas 5 paradas más concurridas:")
+
+    concurrent_stops = logic.get_most_concurrent_stops(cont)
+
+    if concurrent_stops['size'] == 0:
+        print("No hay paradas para mostrar.")
+        return
+
+    for i in range(concurrent_stops['size']):
+        stop = concurrent_stops['elements'][i]
+
+        print(
+            str(i + 1) + ". Parada: " + str(stop['vertex']) +
+            " | Conexiones salientes: " + str(stop['degree'])
+        )
 
 def option_three(cont):
     # TODO: Imprimir los resultados de la opción 3

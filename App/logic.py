@@ -29,6 +29,7 @@
 # ___________________________________________________
 
 from DataStructures.List import single_linked_list as lt
+from DataStructures.List import array_list as al
 from DataStructures.Map import map_linear_probing as m
 from DataStructures.Graph import digraph as G
 
@@ -136,14 +137,14 @@ def total_stops(analyzer):
     """
     Total de paradas de autobus en el grafo
     """
-    # TODO: Retorne el número de vértices del grafo
+    return G.order(analyzer['connections'])
 
 
 def total_connections(analyzer):
     """
     Total de enlaces entre las paradas
     """
-    # TODO: Retorne el número de arcos del grafo de conexiones
+    return G.size(analyzer['connections'])
 
 
 # Funciones para la medición de tiempos
@@ -249,10 +250,44 @@ def add_same_stop_connections(analyzer, service):
 
 def get_most_concurrent_stops(analyzer):
     """
-    Obtiene las 5 paradas más concurridas
+    Obtiene las 5 paradas más concurridas según sus arcos salientes.
     """
-    # TODO: Obtener las 5 paradas más concurridas, es decir, con más arcos salientes
-    ...
+
+    result = al.new_list()
+    vertices = G.vertices(analyzer['connections'])
+
+    for i in range(al.size(vertices)):
+
+        vertex = al.get_element(vertices, i)
+
+        degree = G.degree(analyzer['connections'], vertex)
+
+        position = 0
+
+        while position < al.size(result):
+
+            current = al.get_element(result, position)
+
+            if degree > current['degree']:
+                break
+
+            position += 1
+
+        if position < 5:
+
+            al.insert_element(
+                result,
+                {
+                    'vertex': vertex,
+                    'degree': degree
+                },
+                position
+            )
+
+            if al.size(result) > 5:
+                al.delete_element(result, 5)
+
+    return result
 
 def get_route_between_stops_dfs(analyzer, stop1, stop2):
     """
